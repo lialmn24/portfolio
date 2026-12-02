@@ -97,3 +97,8 @@ canvas#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; 
 .lo-astro { width: min(30rem, 78vw); margin: -1rem auto 0; display: block; transform: translateY(18%); animation: lo-float 6s ease-in-out infinite; }
 @keyframes lo-float { 50% { transform: translateY(12%) rotate(-1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .lo-astro { animation: none; } }
+
+/* Music button fix: the full-width pager bar was sitting on top of the button and eating the clicks */
+.pager { pointer-events: none; }
+.pager a { pointer-events: auto; }
+.pager a[aria-disabled="true"] { pointer-events: none; }
