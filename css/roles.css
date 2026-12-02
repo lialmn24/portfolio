@@ -1,0 +1,14 @@
+.landing-roles{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem .5rem}
+.landing-roles .role{position:relative;display:inline-block;padding:.5rem 1rem;border-radius:999px;color:#cfd3f2;text-decoration:none;border:1px solid rgba(207,211,242,.2);background:rgba(255,255,255,.04);overflow:hidden;cursor:pointer;animation:roleFloat 3.6s ease-in-out infinite;transition:transform .25s ease,color .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.landing-roles .role:nth-of-type(2){animation-delay:-1.2s}
+.landing-roles .role:nth-of-type(3){animation-delay:-2.4s}
+.landing-roles .role::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:roleShine 4.8s ease-in-out infinite;pointer-events:none}
+.landing-roles .role:nth-of-type(2)::after{animation-delay:1.6s}
+.landing-roles .role:nth-of-type(3)::after{animation-delay:3.2s}
+.landing-roles .role:hover,.landing-roles .role:focus-visible{transform:translateY(-3px) scale(1.08);color:#ffd88a;border-color:rgba(255,216,138,.7);background:rgba(255,216,138,.1);box-shadow:0 8px 28px rgba(143,123,255,.45),0 0 18px rgba(255,216,138,.35);outline:none}
+.landing-roles .role:active{transform:translateY(0) scale(.97)}
+.landing-roles .role-sep{opacity:.5;animation:rolePulse 2.4s ease-in-out infinite}
+@keyframes roleFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes roleShine{0%,60%{left:-60%}100%{left:130%}}
+@keyframes rolePulse{0%,100%{opacity:.25}50%{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.landing-roles .role,.landing-roles .role::after,.landing-roles .role-sep{animation:none}}
