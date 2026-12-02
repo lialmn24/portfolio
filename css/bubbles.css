@@ -1,0 +1,18 @@
+.xp-bubbles.is-live .xp-b {
+  animation: none;
+  cursor: pointer;
+  will-change: translate;
+  transition: opacity .4s, transform .4s, filter .4s, scale .3s ease, box-shadow .3s ease;
+}
+.xp-bubbles.is-live .xp-b:hover {
+  scale: 1.12;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--c) 55%, transparent),
+              inset 0 0 22px color-mix(in srgb, var(--c) 28%, transparent);
+}
+.xp-bubbles.is-live .xp-b.pop { animation: xp-pop .55s ease-out; }
+@keyframes xp-pop {
+  0%   { scale: 1; }
+  35%  { scale: 1.28; }
+  65%  { scale: .92; }
+  100% { scale: 1; }
+}
