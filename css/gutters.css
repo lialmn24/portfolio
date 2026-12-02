@@ -1,0 +1,13 @@
+:root { --gutter: clamp(5rem, 10vw, 11rem); }
+.container,
+.socials .container {
+  width: min(1240px, 100% - 2 * var(--gutter));
+  max-width: none;
+  margin-inline: auto;
+}
+.container.narrow {
+  width: min(920px, 100% - 2 * var(--gutter));
+}
+@media (max-width: 860px) {
+  :root { --gutter: 1.25rem; }
+}
