@@ -205,7 +205,7 @@
       o1.connect(g);
       o2.connect(g);
       g.connect(mMaster);
-      mEnv(g, t, 1.8, dur * 0.9, 0.07);
+      mEnv(g, t, 1.8, dur * 0.9, 0.09);
       o1.start(t);
       o2.start(t);
       o1.stop(t + dur + 0.5);
@@ -219,9 +219,9 @@
       const chord = mChords[Math.floor(mStep / 8) % 4];
       if (mStep % 8 === 0) {
         mPad(chord, mNext, 8 * mBeat);
-        mTone(chord[0] / 2, mNext, 8 * mBeat * 0.9, 0.11, "sine");
+        mTone(chord[0] / 2, mNext, 8 * mBeat * 0.9, 0.16, "sine");
       }
-      mTone(chord[mArp[mStep % 8]] * 2, mNext, mBeat * 0.45, 0.05, "sine", mDelay);
+      mTone(chord[mArp[mStep % 8]] * 2, mNext, mBeat * 0.45, 0.09, "sine", mDelay);
       mNext += mBeat / 2;
       mStep++;
     }
@@ -235,7 +235,7 @@
       return;
     }
     mMaster = mCtx.createGain();
-    mMaster.gain.value = 0.4;
+    mMaster.gain.value = 1.6;
     mDelay = mCtx.createDelay();
     mDelay.delayTime.value = mBeat * 0.75;
     const fb = mCtx.createGain();
@@ -243,7 +243,14 @@
     mDelay.connect(fb);
     fb.connect(mDelay);
     mDelay.connect(mMaster);
-    mMaster.connect(mCtx.destination);
+    const mComp = mCtx.createDynamicsCompressor();
+    mComp.threshold.value = -14;
+    mComp.knee.value = 24;
+    mComp.ratio.value = 6;
+    mComp.attack.value = 0.005;
+    mComp.release.value = 0.25;
+    mMaster.connect(mComp);
+    mComp.connect(mCtx.destination);
     mNext = mCtx.currentTime + 0.05;
     mTimer = setInterval(mSched, 30);
     mSched();
