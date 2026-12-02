@@ -1,52 +1,32 @@
-﻿# Julia Cassandra Alemania | Portfolio Website
+# Julia Cassandra Alemania | Portfolio Website
 
-Personal portfolio website for **Web Technology (BSIT)**, built with plain HTML, CSS and JavaScript.
-It is the web version of my Flutter portfolio app.
+Personal portfolio for **BS Information Technology**, built with plain HTML, CSS and JavaScript (no framework, no build step).
 
 Live site: https://lialmn24.github.io/portfolio/
 
-## Sections
-Home, About Me, Education, Skills (with certificates), Projects (with awards), Contact (with references).
+## Pages
+`index.html` (home) | `about.html` (about + **Live Biography**) | `experience.html` | `projects.html` | `web-projects.html` | `links.html` | `contact.html` | `404.html`
 
-## JavaScript features
-1. Light / dark theme toggle (remembered with localStorage)
-2. Mobile menu
-3. Typing effect in the hero
-4. Active menu link while scrolling
-5. Fade-in on scroll
-6. Certificate filter (All, Networking, Web, Webinars)
-7. Image viewer for certificates and project screenshots (buttons, arrow keys, swipe)
-8. Copy-to-clipboard buttons
-9. Contact form validation
-10. Back-to-top button
-11. Full-screen button
-12. Download buttons for every certificate (and a ZIP of all certificates)
-13. Send message through email, LinkedIn, Messenger or Instagram
-14. Share my portfolio (LinkedIn, Facebook, email, copy link)
+## Live Biography (about.html)
+`js/live-bio.js` rebuilds the biography text and numbers every time the page opens: Philippine-time clock (every second), year level and time in BSIT (from the start date), optional age, and GitHub repository count and last update (public API, cached 10 minutes). Edit the `CONFIG` block at the top of the file (name, `birthdate`, `collegeStart`, project and certificate counts, GitHub usernames).
+
+## Other JavaScript features
+Light/dark theme (remembered), mobile menu, typing/role effect, launch screen (1.2 s, skippable, off for reduced motion), certificate filter, image viewer, copy buttons, contact form validation, share and download buttons.
 
 ## Folder structure
 ```
-index.html
-css/julia-style.css
-js/julia-main.js
-fonts/        Poppins font files
-images/       profile, favicon, preview
-  certificates/
-  projects/
-docs/         CV (PDF)
+index.html, about.html, ...   pages
+css/                          styles (load order is in docs/STYLE-GUIDE.md)
+js/                           scripts (live-bio.js, julia-main.js, ...)
+fonts/  images/  docs/        assets, CV, certificates
+robots.txt  sitemap.xml  404.html
 ```
 
 ## Run locally
-Open `index.html` in a browser, or run `python -m http.server 8000` and visit http://localhost:8000
+Open `index.html`, or run `python -m http.server 8000` and visit http://localhost:8000
 
 ## Publish on GitHub Pages
-1. Put all files in the repository root (the `index.html` must be at the top level).
-2. Repository **Settings > Pages > Build and deployment**: Source = *Deploy from a branch*, Branch = `main`, folder = `/ (root)`.
-3. Wait a minute, then open https://lialmn24.github.io/portfolio/
+Settings > Pages > Deploy from a branch > `main` > `/ (root)`.
 
 ## Automatic email (contact form)
-1. Go to https://web3forms.com, enter cassandraalemania@gmail.com, and copy the free access key they email you.
-2. Open `js/julia-main.js` and paste it here: `const WEB3FORMS_KEY = "your-key";`
-3. Commit and push. The form then sends the message straight to the inbox.
-Until a key is added, the form opens the visitor's email app instead.
-
+Get a free key at https://web3forms.com (enter your email), then set `const WEB3FORMS_KEY = "your-key";` in `js/julia-main.js`. Until then, the form opens the visitor's email app.

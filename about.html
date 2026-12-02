@@ -7,15 +7,17 @@
   <meta name="description" content="About Julia Cassandra U. Alemania: BSIT student, web and Flutter developer, her story, tech stack and progress so far.">
   <meta name="author" content="Julia Cassandra U. Alemania">
   <meta name="theme-color" content="#04050d">
-  <link rel="canonical" href="https://lialmn24.github.io/portfolio/">
+  <link rel="canonical" href="https://lialmn24.github.io/portfolio/about.html">
 
   <!-- Link preview (Facebook, Messenger, LinkedIn, X) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Julia Cassandra Alemania | BSIT Student Portfolio">
   <meta property="og:description" content="BS Information Technology student. Skills, certifications, projects, and contact details.">
-  <meta property="og:url" content="https://lialmn24.github.io/portfolio/">
+  <meta property="og:url" content="https://lialmn24.github.io/portfolio/about.html">
   <meta property="og:image" content="https://lialmn24.github.io/portfolio/images/preview.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Julia Cassandra Alemania | BSIT Student Portfolio">
+  <meta name="twitter:image" content="https://lialmn24.github.io/portfolio/images/preview.png">
 
   <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
   <link rel="icon" href="images/favicon.ico" sizes="any">
@@ -45,11 +47,13 @@
   <link rel="stylesheet" href="css/orbit-ui.css?v=1">
   <link rel="stylesheet" href="css/site.css?v=1">
   <script src="js/julia-main.js?v=3" defer></script>
-  <script src="js/space-loader.js?v=3" defer></script>
+  <script src="js/space-loader.js?v=4" defer></script>
   <script src="js/cursor.js?v=3" defer></script>
   <script src="js/orbit-ui.js?v=1" defer></script>
   <script src="js/crewpass.js?v=1" defer></script>
   <script src="js/mission-play.js?v=1" defer></script>
+  <link rel="stylesheet" href="css/live-bio.css?v=1">
+  <script src="js/live-bio.js?v=1" defer></script>
 </head>
 <body>
   <!-- Launch screen: shown once per visit, removed by js/space-loader.js -->
@@ -170,6 +174,36 @@
             </li>
           </ol>
         </div>
+      </div>
+    </section>
+
+        <!-- Live biography (css/live-bio.css, js/live-bio.js): rebuilds itself every visit -->
+    <section id="live-bio" class="section alt livebio" aria-labelledby="live-bio-title">
+      <div class="container narrow" id="liveBio">
+        <div class="lb-top">
+          <div class="section-head">
+            <p class="eyebrow">Auto-updating</p>
+            <h2 id="live-bio-title">Live Biography</h2>
+          </div>
+          <div>
+            <span class="lb-badge"><span class="lb-dot" aria-hidden="true"></span>LIVE</span>
+            <p class="lb-clock"><b data-lb="time">--:--:--</b><br><span data-lb="date">Loading date...</span> &middot; Philippine Time</p>
+          </div>
+        </div>
+
+        <p class="lb-bio" data-lb="bio1">Julia Cassandra U. Alemania is a BS Information Technology student at La Consolacion College Tanauan in Tanauan City, Batangas.</p>
+        <p class="lb-bio"><span data-lb="bio2">She builds websites, Laravel systems and Flutter games, and made it to the Dean&rsquo;s Lister 2025 list.</span> <span data-lb="gitline"></span></p>
+
+        <ul class="lb-grid">
+          <li class="lb-stat" data-lb-tile="age" hidden><small>Age</small><strong data-lb="age">-</strong></li>
+          <li class="lb-stat"><small>Year level</small><strong data-lb="level">-</strong></li>
+          <li class="lb-stat"><small>Time in BSIT</small><strong data-lb="since">-</strong></li>
+          <li class="lb-stat"><small>Projects built</small><strong data-lb="projects">3</strong></li>
+          <li class="lb-stat"><small>Certificates</small><strong data-lb="certs">15</strong></li>
+          <li class="lb-stat"><small>GitHub repos</small><strong data-lb="repos">-</strong></li>
+          <li class="lb-stat"><small>Last GitHub update</small><strong data-lb="last">-</strong></li>
+        </ul>
+        <p class="lb-note">Numbers on this section are computed by JavaScript from today&rsquo;s date and from GitHub&rsquo;s public API, so they stay current without editing the page.</p>
       </div>
     </section>
 
