@@ -1,0 +1,74 @@
+/* Projects + Links: same deep-space look as About / Experience / Say hi.
+   Add class="page-space" to <main>. Dark theme only. */
+:root:not([data-theme="light"]) .page-space {
+  position: relative;
+  overflow: clip;
+  color: #eef0ff;
+  background:
+    radial-gradient(ellipse 70% 30% at 50% 0, rgba(40, 170, 160, .2), transparent 70%),
+    radial-gradient(ellipse 60% 25% at 20% 45%, rgba(90, 80, 230, .14), transparent 70%),
+    radial-gradient(ellipse 60% 25% at 85% 75%, rgba(40, 170, 160, .1), transparent 70%),
+    #05061a;
+}
+:root:not([data-theme="light"]) .page-space::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--stars);
+  background-size: var(--stars-size);
+  opacity: .7;
+  pointer-events: none;
+}
+:root:not([data-theme="light"]) .page-space > * { position: relative; }
+
+@keyframes spaceSpin { to { transform: rotate(360deg); } }
+
+/* Links: orbit rings + glow around the photo */
+:root:not([data-theme="light"]) .page-space .ql-photo {
+  border-radius: 50%;
+  outline: 1px solid rgba(127, 240, 255, .2);
+  outline-offset: 14px;
+  box-shadow: 0 0 90px rgba(120, 100, 255, .3);
+}
+:root:not([data-theme="light"]) .page-space .ql-photo::after {
+  content: "";
+  position: absolute;
+  inset: -3%;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, .28);
+  background: radial-gradient(circle at 14% 24%, #ffb64d 0 5px, transparent 6px);
+  filter: drop-shadow(0 0 6px rgba(255, 182, 77, .55));
+  pointer-events: none;
+  animation: spaceSpin 40s linear infinite;
+}
+
+/* Projects: orbit rings behind the title */
+:root:not([data-theme="light"]) .page-space .page-head::before,
+:root:not([data-theme="light"]) .page-space .page-head::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+:root:not([data-theme="light"]) .page-space .page-head::before {
+  width: min(820px, 92vw);
+  border: 1px dashed rgba(255, 255, 255, .2);
+  background: radial-gradient(circle at 12% 30%, #ffb64d 0 5px, transparent 6px);
+  animation: spaceSpin 60s linear infinite;
+}
+:root:not([data-theme="light"]) .page-space .page-head::after {
+  width: min(1120px, 130vw);
+  border: 1px solid rgba(127, 240, 255, .13);
+  background: radial-gradient(circle at 88% 66%, #7ff0ff 0 5px, transparent 6px);
+  animation: spaceSpin 100s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-space .ql-photo::after,
+  .page-space .page-head::before,
+  .page-space .page-head::after { animation: none; }
+}
