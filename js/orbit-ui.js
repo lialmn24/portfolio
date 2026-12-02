@@ -275,7 +275,7 @@
   mBtn.addEventListener("click", mToggle);
 
   // Astronaut hero at the end of each page (replaces the old CTA on Experience)
-  if (!main || i === -1 || file === "contact.html") return;
+  if (!main || file !== "about.html") return;
   const old = document.querySelector(".xp-cta");
   if (old) old.remove();
   const sec = document.createElement("section");
