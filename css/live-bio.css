@@ -19,3 +19,5 @@
 .lb-stat strong { display: block; margin-top: .3rem; font-size: 1.35rem; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .lb-note { margin: 1rem 0 0; color: var(--text-muted); font-size: .82rem; }
 @media (prefers-reduced-motion: reduce) { .lb-dot { animation: none; } }
+
+#live-bio { scroll-margin-top: 90px; }
