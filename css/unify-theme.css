@@ -1,0 +1,42 @@
+/* Unified space theme: every page shows the same animated starfield + teal/violet aurora
+   (the one you see on About Me). Several page wrappers had a solid dark background that
+   hid it, so here those wrappers become see-through and keep only their soft glow accents.
+   Load this file LAST on every page. Dark theme only; light theme is untouched. */
+
+:root:not([data-theme="light"]) {
+  --space-ink: #04050d;
+}
+
+/* 1. Let the background show through on every page wrapper */
+:root:not([data-theme="light"]) .xp-space,
+:root:not([data-theme="light"]) .page-space,
+:root:not([data-theme="light"]) .contact-space,
+:root:not([data-theme="light"]) .home-hero,
+:root:not([data-theme="light"]) .lo-hero,
+:root:not([data-theme="light"]) .section,
+:root:not([data-theme="light"]) .section.alt,
+:root:not([data-theme="light"]) .section.showcase {
+  background-color: transparent;
+}
+:root:not([data-theme="light"]) .section.showcase,
+:root:not([data-theme="light"]) .section.alt {
+  background-image: none;
+}
+
+/* 2. A touch more aurora so the colour reads the same on every page */
+:root:not([data-theme="light"]) .aurora i { opacity: .55; }
+
+/* 3. Same glass-card look everywhere (Projects, Web projects, Links, Contact, About) */
+:root:not([data-theme="light"]) .card,
+:root:not([data-theme="light"]) .showcase .card {
+  background: linear-gradient(160deg, rgba(40, 46, 120, .38), rgba(14, 18, 60, .55));
+  border: 1px solid rgba(160, 170, 255, .18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 4. Same page title treatment: white heading, soft accent line */
+:root:not([data-theme="light"]) .section-head h2,
+:root:not([data-theme="light"]) .page-top h1 {
+  color: #f4f5ff;
+}
