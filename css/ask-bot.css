@@ -1,0 +1,131 @@
+/* Ask Julia chat widget. Uses the site's theme tokens (dark by default, light via [data-theme="light"]). */
+.askbot {
+  --ab-bg: rgba(8, 10, 28, .96);
+  --ab-surface: rgba(255, 255, 255, .07);
+  --ab-border: rgba(255, 255, 255, .16);
+  --ab-text: #e8ebff;
+  --ab-muted: #aab0d6;
+  --ab-user-bg: linear-gradient(135deg, #2d3cdb, #8f7bff);
+  --ab-user-text: #fff;
+  --ab-link: #7ff0ff;
+  --ab-accent: #ffc24b;
+  position: fixed;
+  right: 1.5rem;
+  bottom: 8.2rem;
+  z-index: 70;
+  font-family: var(--font-body, "Poppins", system-ui, sans-serif);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+:root[data-theme="light"] .askbot {
+  --ab-bg: rgba(255, 255, 255, .98);
+  --ab-surface: #eeedfa;
+  --ab-border: rgba(18, 22, 58, .16);
+  --ab-text: #12163a;
+  --ab-muted: #565c8a;
+  --ab-link: #1a22a0;
+}
+
+/* Floating button */
+.ab-fab {
+  display: flex; align-items: center; justify-content: center; gap: .45rem;
+  height: 3.4rem; min-width: 3.4rem; padding: 0 1.05rem; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: linear-gradient(135deg, #2d3cdb, #8f7bff);
+  color: #fff; font: 700 .85rem/1 var(--font-body, "Poppins", sans-serif);
+  cursor: pointer; box-shadow: 0 8px 24px rgba(45, 60, 219, .45);
+  transition: transform .2s, box-shadow .2s;
+}
+.ab-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(45, 60, 219, .55); }
+.ab-fab:focus-visible, .ab-icon:focus-visible, .ab-chip:focus-visible, .ab-send:focus-visible {
+  outline: 2px solid var(--ab-accent); outline-offset: 3px;
+}
+.askbot.open .ab-fab { display: none; }
+
+/* Panel */
+.ab-panel {
+  position: fixed; right: 1.5rem; bottom: 1.5rem;
+  width: min(23.5rem, calc(100vw - 2rem)); height: min(34rem, calc(100vh - 9rem));
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 1.2rem; border: 1px solid var(--ab-border);
+  background: var(--ab-bg); color: var(--ab-text);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+}
+.ab-panel[hidden] { display: none; }
+.askbot.open .ab-panel { animation: ab-pop .2s ease-out; }
+@keyframes ab-pop { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+
+.ab-head { display: flex; align-items: center; gap: .7rem; padding: .8rem .9rem; border-bottom: 1px solid var(--ab-border); }
+.ab-avatar {
+  width: 2.3rem; height: 2.3rem; border-radius: 50%; flex: none;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, #2d3cdb, #ff8ac0);
+}
+.ab-title { display: flex; flex-direction: column; margin-right: auto; min-width: 0; }
+.ab-title strong { font-size: .95rem; }
+.ab-title small { color: var(--ab-muted); font-size: .72rem; }
+.ab-icon {
+  display: grid; place-items: center;
+  width: 2rem; height: 2rem; border-radius: 50%; border: 0; cursor: pointer;
+  background: transparent; color: var(--ab-muted); font-size: .95rem;
+}
+.ab-icon:hover { background: var(--ab-surface); color: var(--ab-text); }
+
+/* Messages */
+.ab-log { flex: 1; overflow-y: auto; padding: .9rem; display: flex; flex-direction: column; gap: .6rem; scroll-behavior: smooth; }
+.ab-msg { display: flex; }
+.ab-user { justify-content: flex-end; }
+.ab-bubble {
+  max-width: 86%; padding: .6rem .8rem; border-radius: 1rem;
+  background: var(--ab-surface); overflow-wrap: anywhere;
+}
+.ab-bot .ab-bubble { border-bottom-left-radius: .3rem; }
+.ab-user .ab-bubble { background: var(--ab-user-bg); color: var(--ab-user-text); border-bottom-right-radius: .3rem; }
+.ab-bubble a { color: var(--ab-link); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+.ab-bubble b { font-weight: 700; }
+.ab-tl { color: var(--ab-muted); font-size: .85em; }
+
+/* Typing dots */
+.ab-typing .ab-bubble { display: flex; gap: .28rem; padding: .75rem .9rem; }
+.ab-typing span { width: .45rem; height: .45rem; border-radius: 50%; background: var(--ab-muted); animation: ab-dot 1s infinite ease-in-out; }
+.ab-typing span:nth-child(2) { animation-delay: .15s; }
+.ab-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes ab-dot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+/* Suggestion chips */
+.ab-chips { display: flex; gap: .4rem; padding: .5rem .9rem; overflow-x: auto; border-top: 1px solid var(--ab-border); scrollbar-width: thin; }
+.ab-chip {
+  flex: none; padding: .38rem .75rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--ab-border); background: transparent; color: var(--ab-text);
+  font: 600 .78rem/1.2 var(--font-body, "Poppins", sans-serif); white-space: nowrap;
+  transition: background .15s, border-color .15s;
+}
+.ab-chip:hover { background: var(--ab-surface); border-color: var(--ab-accent); }
+
+/* Input */
+.ab-form { display: flex; gap: .5rem; padding: .65rem .9rem .9rem; }
+.ab-input {
+  flex: 1; min-width: 0; padding: .6rem .85rem; border-radius: 999px;
+  border: 1px solid var(--ab-border); background: var(--ab-surface); color: var(--ab-text);
+  font: inherit; font-size: 16px; /* 16px stops iOS zoom on focus */
+}
+.ab-input::placeholder { color: var(--ab-muted); }
+.ab-input:focus { outline: 2px solid var(--ab-accent); outline-offset: 1px; }
+.ab-send {
+  width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center;
+  background: var(--ab-accent); color: #12163a;
+}
+.ab-send:hover { filter: brightness(1.08); }
+
+/* Don't collide with the mobile menu or the other floating buttons */
+body.menu-open .askbot { opacity: 0; pointer-events: none; }
+@media (max-width: 860px) {
+  .askbot { right: 1rem; bottom: 5.8rem; }
+  .ab-panel { right: .8rem; bottom: .8rem; width: calc(100vw - 1.6rem); max-width: 26rem; height: min(34rem, calc(100vh - 6rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .askbot.open .ab-panel, .ab-typing span { animation: none; }
+  .ab-log { scroll-behavior: auto; }
+}
