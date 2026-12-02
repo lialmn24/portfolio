@@ -1,0 +1,24 @@
+/* Links page: custom line-icon set (inline SVG) replacing the stock Font Awesome glyphs */
+.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+
+.ql-meta .ic{margin-right:.35rem;color:var(--link)}
+.ql-act .ic{width:1.2em;height:1.2em}
+
+/* flat icon badge: no tinted square */
+.ql-ico{width:48px;height:48px;border-radius:50%;background:none;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);font-size:1.45rem}
+.ql-ico .ic{width:1em;height:1em;stroke-width:1.5}
+.ql-card .ql-ico{top:1.15rem;left:1.15rem}
+
+/* corner arrow: thin plain arrow instead of the box-and-arrow glyph */
+.ql-arrow{width:1.05rem;height:1.05rem;stroke-width:1.5}
+
+/* feature row: flat globe badge instead of the glowing orb */
+.ql-orb{display:grid;place-items:center;background:none;box-shadow:none;animation:none;border:1px solid rgba(176,108,255,.55);color:#cdb2ff}
+.ql-orb .ic{width:1.9rem;height:1.9rem;stroke-width:1.4}
+.ql-go .ic{width:1.3rem;height:1.3rem;stroke-width:1.7;transition:transform .3s}
+.ql-feature:hover .ql-go{transform:none}
+.ql-feature:hover .ql-go .ic{transform:translate(2px,-2px)}
+
+.ql-btn .ic{width:.95rem;height:.95rem;stroke-width:1.8}
+
+@media(max-width:860px){.ql-orb .ic{width:1.5rem;height:1.5rem}}

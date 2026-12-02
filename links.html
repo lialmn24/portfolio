@@ -51,6 +51,7 @@
   <link rel="stylesheet" href="css/orbit-ui.css?v=2">
   <script src="js/orbit-ui.js?v=3" defer></script>
   <link rel="stylesheet" href="css/gutters.css?v=1">
+  <link rel="stylesheet" href="css/links-icons.css?v=1">
 </head>
 <body>
   <!-- Launch screen: shown once per visit, removed by js/space-loader.js -->
@@ -91,73 +92,86 @@
   </header>
 
   <main id="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 6 7.5-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 3.8-1.8 1.3a11 11 0 0 0 5.6 5.6l1.3-1.8 3.8 1.4v2.6a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-contact" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10.5H18M14.5 14H18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9.5h17M7 7.3h.01M9.6 7.3h.01"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.5-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h6.5l5 5V19a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V16M8 7.8h.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.5V16"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12.8 20.3V11a2.6 2.6 0 0 1 2.6-2.6h.4M10.2 13h5"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.3h.01"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 4v10.2a3.2 3.2 0 1 1-3.2-3.2M14 4c.3 2.3 1.8 3.8 4.2 4"/></symbol>
+</svg>
     <div class="ql-page page-top">
       <aside class="ql-side reveal" aria-label="About Julia">
         <div class="ql-photo"><span class="ql-orbit" aria-hidden="true"><i></i></span><img src="images/profile.jpg" width="690" height="700" alt="Portrait photo of Julia Cassandra Alemania"></div>
         <p class="ql-roles">BSIT Student <span aria-hidden="true">|</span> Web Developer<br>Flutter Developer</p>
         <h1 class="ql-name">Julia<br>Alemania</h1>
         <p class="ql-status"><span class="dot" aria-hidden="true"></span> Dean&rsquo;s Lister</p>
-        <p class="ql-meta"><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Tanauan City, Philippines</span><span><i class="fa-regular fa-clock" aria-hidden="true"></i> <b id="qlTime">--:--</b> local time</span></p>
+        <p class="ql-meta"><span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg> Tanauan City, Philippines</span><span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg> <b id="qlTime">--:--</b> local time</span></p>
         <div class="ql-actions">
-          <a class="ql-act" href="mailto:cassandraalemania@gmail.com" data-mail><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
-          <a class="ql-act" href="tel:+639562973655"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call</a>
-          <a class="ql-act ql-save" href="docs/Julia_Alemania.vcf" download><i class="fa-solid fa-address-card" aria-hidden="true"></i> Save contact</a>
+          <a class="ql-act" href="mailto:cassandraalemania@gmail.com" data-mail><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg> Email</a>
+          <a class="ql-act" href="tel:+639562973655"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg> Call</a>
+          <a class="ql-act ql-save" href="docs/Julia_Alemania.vcf" download><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-contact"/></svg> Save contact</a>
         </div>
       </aside>
 
       <div class="ql-main">
         <header class="ql-head reveal"><p class="eyebrow">Explore my work</p><h2>The Portfolio</h2></header>
         <a class="ql-feature reveal" href="index.html">
-          <span class="ql-orb" aria-hidden="true"></span>
-          <span class="ql-txt"><span class="ql-kind">The full site</span><strong>Enter the portfolio</strong><span class="ql-url"><i class="fa-solid fa-globe" aria-hidden="true"></i> lialmn24.github.io/portfolio</span></span>
-          <span class="ql-go" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          <span class="ql-orb" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></span>
+          <span class="ql-txt"><span class="ql-kind">The full site</span><strong>Enter the portfolio</strong><span class="ql-url">lialmn24.github.io/portfolio</span></span>
+          <span class="ql-go" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span>
         </a>
         <ul class="ql-grid">
           <li class="reveal"><a class="ql-card" style="--c:#35c8ee" href="projects.html">
-            <span class="ql-ico"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i></span><i class="fa-solid fa-arrow-up-right-from-square ql-arrow" aria-hidden="true"></i>
+            <span class="ql-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-window"/></svg></span><svg class="ic ql-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             <span class="ql-num" aria-hidden="true">01</span>
             <strong>Projects</strong><span class="ql-sub">3 projects built solo</span></a></li>
           <li class="reveal"><a class="ql-card" style="--c:#3fe08c" href="experience.html">
-            <span class="ql-ico"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span><i class="fa-solid fa-arrow-up-right-from-square ql-arrow" aria-hidden="true"></i>
+            <span class="ql-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg></span><svg class="ic ql-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             <span class="ql-num" aria-hidden="true">02</span>
             <strong>Experience</strong><span class="ql-sub">Career timeline</span></a></li>
           <li class="reveal"><a class="ql-card" style="--c:#b06cff" href="index.html#about">
-            <span class="ql-ico"><i class="fa-regular fa-user" aria-hidden="true"></i></span><i class="fa-solid fa-arrow-up-right-from-square ql-arrow" aria-hidden="true"></i>
+            <span class="ql-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></span><svg class="ic ql-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             <span class="ql-num" aria-hidden="true">03</span>
             <strong>About</strong><span class="ql-sub">Story &amp; stack</span></a></li>
         </ul>
         <ul class="ql-stack ql-cv"><li class="reveal"><a class="ql-wide" style="--c:#ff7ad9" href="docs/Julia_Alemania_CV.pdf" download>
-          <span class="ql-ico"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
-          <i class="fa-solid fa-file-lines ql-mark" aria-hidden="true"></i>
+          <span class="ql-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-file"/></svg></span>
           <span class="ql-txt"><span class="ql-kind">Resume</span><strong>Curriculum Vitae</strong><span class="ql-sub">PDF download</span></span>
-          <span class="ql-btn">Download <i class="fa-solid fa-download" aria-hidden="true"></i></span></a></li></ul>
+          <span class="ql-btn">Download <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></span></a></li></ul>
 
         <header class="ql-head reveal"><p class="eyebrow">Find me online</p><h2>Socials</h2></header>
         <ul class="ql-stack">
         <li class="reveal"><a class="ql-wide" style="--c:#3b8bff" href="https://www.linkedin.com/in/julia-cassandra-alemania-911831444" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: julia-cassandra-alemania (opens in a new tab)">
-          <span class="ql-ico"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></span>
-          <i class="fa-brands fa-linkedin ql-mark" aria-hidden="true"></i>
+          <span class="ql-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></span>
           <span class="ql-txt"><span class="ql-kind">Professional</span><strong>LinkedIn</strong><span class="ql-sub">julia-cassandra-alemania</span></span>
-          <span class="ql-btn">Connect <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a></li>
+          <span class="ql-btn">Connect <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a></li>
         </ul>
         <ul class="ql-grid">
           <li class="reveal"><a class="ql-card" style="--c:#aab4ff" href="https://github.com/lcct-24-13115" target="_blank" rel="noopener noreferrer" aria-label="GitHub: @lcct-24-13115 (opens in a new tab)">
-            <span class="ql-ico"><i class="fa-brands fa-github" aria-hidden="true"></i></span><i class="fa-solid fa-arrow-up-right-from-square ql-arrow" aria-hidden="true"></i>
-            <i class="fa-brands fa-github ql-mark" aria-hidden="true"></i>
+            <span class="ql-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg></span><svg class="ic ql-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             <span class="ql-kind">Code</span><strong>GitHub</strong><span class="ql-sub">@lcct-24-13115</span></a></li>
           <li class="reveal"><a class="ql-card" style="--c:#4c8dff" href="https://www.facebook.com/JCUA24" target="_blank" rel="noopener noreferrer" aria-label="Facebook: JCUA24 (opens in a new tab)">
-            <span class="ql-ico"><i class="fa-brands fa-facebook" aria-hidden="true"></i></span><i class="fa-solid fa-arrow-up-right-from-square ql-arrow" aria-hidden="true"></i>
-            <i class="fa-brands fa-facebook ql-mark" aria-hidden="true"></i>
+            <span class="ql-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg></span><svg class="ic ql-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             <span class="ql-kind">Social</span><strong>Facebook</strong><span class="ql-sub">JCUA24</span></a></li>
         </ul>
         <ul class="ql-grid ql-last">
           <li class="reveal"><a class="ql-card" style="--c:#ff6fb5" href="https://www.instagram.com/makethoiu_" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @makethoiu_ (opens in a new tab)">
-            <span class="ql-ico"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><i class="fa-solid fa-arrow-up-right-from-square ql-arrow" aria-hidden="true"></i>
-            <i class="fa-brands fa-instagram ql-mark" aria-hidden="true"></i>
+            <span class="ql-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg></span><svg class="ic ql-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             <span class="ql-kind">Day to day</span><strong>Instagram</strong><span class="ql-sub">@makethoiu_</span></a></li>
           <li class="reveal"><a class="ql-card" style="--c:#35d3ee" href="https://www.tiktok.com/@liaxdcute" target="_blank" rel="noopener noreferrer" aria-label="TikTok: @liaxdcute (opens in a new tab)">
-            <span class="ql-ico"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span><i class="fa-solid fa-arrow-up-right-from-square ql-arrow" aria-hidden="true"></i>
-            <i class="fa-brands fa-tiktok ql-mark" aria-hidden="true"></i>
+            <span class="ql-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tiktok"/></svg></span><svg class="ic ql-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             <span class="ql-kind">Clips</span><strong>TikTok</strong><span class="ql-sub">@liaxdcute</span></a></li>
         </ul>
       </div>
