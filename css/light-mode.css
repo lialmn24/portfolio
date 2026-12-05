@@ -1,0 +1,186 @@
+/* Light mode: soft pastel sky instead of the dark star field.
+   Everything is scoped to [data-theme="light"], so dark mode is untouched.
+   Load this file LAST on every page. */
+
+:root[data-theme="light"] {
+  --lt-sky:
+    radial-gradient(ellipse 60% 45% at 12% 0, rgba(190, 175, 255, .45), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 92% 18%, rgba(150, 215, 255, .40), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255, 200, 225, .38), transparent 70%),
+    #f8f7fc;
+  --lt-card: rgba(255, 255, 255, .78);
+  --lt-line: rgba(70, 60, 150, .16);
+  --lt-shadow: 0 10px 30px rgba(60, 50, 140, .10);
+  --lt-blue: #2f6fe0;
+  --lt-violet: #6d4bd8;
+  --lt-green: #0f8f66;
+  --lt-amber: #b4690a;
+}
+
+/* 1. No stars anywhere in light mode */
+:root[data-theme="light"] .home-hero::before,
+:root[data-theme="light"] .landing::before,
+:root[data-theme="light"] .xp-space::before,
+:root[data-theme="light"] .contact-space::before,
+:root[data-theme="light"] .liftoff::before,
+:root[data-theme="light"] .crew-pass::before,
+:root[data-theme="light"] .page-space::before,
+:root[data-theme="light"] .hero::after,
+:root[data-theme="light"] .js .launch::after { display: none; }
+:root[data-theme="light"] .site-footer { background-image: none; background-color: var(--bg-alt); color: var(--text); }
+
+/* 2. Page wrappers: pastel sky, dark text */
+:root[data-theme="light"] .home-hero,
+:root[data-theme="light"] .landing,
+:root[data-theme="light"] .xp-space,
+:root[data-theme="light"] .contact-space {
+  background: var(--lt-sky);
+  color: var(--text);
+}
+:root[data-theme="light"] .xp-space {
+  --mute: #4d5278; --blue: var(--lt-blue); --violet: var(--lt-violet);
+  --green: var(--lt-green); --amber: var(--lt-amber); --rose: #d6335f;
+}
+:root[data-theme="light"] .contact-space { --c-text: #14173a; --c-mute: #4d5278; }
+
+/* 3. Home (index) */
+:root[data-theme="light"] .landing h1,
+:root[data-theme="light"] .landing-roles { color: var(--text); }
+:root[data-theme="light"] .landing-roles { color: var(--text-muted); }
+:root[data-theme="light"] .landing-photo { box-shadow: 0 18px 60px rgba(109, 75, 216, .25); }
+:root[data-theme="light"] .landing-status { color: #0b6b4a; background: rgba(15, 143, 102, .12); border-color: rgba(15, 143, 102, .4); }
+
+/* 4. About hero */
+:root[data-theme="light"] .home-hero .eyebrow { color: var(--lt-blue); }
+:root[data-theme="light"] .home-hero h1 { color: var(--text); }
+:root[data-theme="light"] .home-hero .hero-role { color: var(--lt-amber); }
+:root[data-theme="light"] .float-tag { color: var(--text-muted); }
+:root[data-theme="light"] .float-tag b { background-image: linear-gradient(90deg, #14173a, #5a47d6); }
+:root[data-theme="light"] .tags-r .float-tag b { background-image: linear-gradient(90deg, #b4690a, #d6335f); }
+:root[data-theme="light"] .ring { border-color: rgba(70, 60, 150, .28); }
+:root[data-theme="light"] .ring.r2 { border-color: rgba(47, 111, 224, .25); }
+:root[data-theme="light"] .hero-pill { border-color: var(--lt-line); background: var(--lt-card); }
+:root[data-theme="light"] .hero-pill a { color: var(--text); }
+:root[data-theme="light"] .hero-pill a:first-child { background: rgba(109, 75, 216, .14); }
+:root[data-theme="light"] .marquee-track span { color: rgba(20, 23, 58, .38); }
+
+/* 5. Experience */
+:root[data-theme="light"] .xp-eyebrow { color: var(--lt-blue); }
+:root[data-theme="light"] .xp-title,
+:root[data-theme="light"] .xp-hero h1,
+:root[data-theme="light"] .xp-cta-title { color: var(--text); }
+:root[data-theme="light"] .xp-grad { background-image: linear-gradient(90deg, #2f6fe0, #7a4be0 55%, #0f8f66); }
+:root[data-theme="light"] .xp-tabs a,
+:root[data-theme="light"] .xp-filters button {
+  border-color: var(--lt-line); background: var(--lt-card); color: var(--text);
+}
+:root[data-theme="light"] .xp-tabs a:hover,
+:root[data-theme="light"] .xp-tabs a.active { background: rgba(109, 75, 216, .14); border-color: rgba(109, 75, 216, .5); color: var(--text); }
+:root[data-theme="light"] .xp-filters button.active { background: var(--text); color: #fff; }
+:root[data-theme="light"] .xp-filters button.active small { color: #cfd3f2; }
+:root[data-theme="light"] .xp-card {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--a) 10%, #fff), #fff 70%);
+  box-shadow: var(--lt-shadow);
+}
+:root[data-theme="light"] .xp-card-head { border-bottom-color: var(--lt-line); }
+:root[data-theme="light"] .xp-card-head h3,
+:root[data-theme="light"] .xp-edu h3 { color: var(--text); }
+:root[data-theme="light"] .xp-badge { color: #fff; }
+:root[data-theme="light"] .xp-year { border-top-color: var(--lt-line); }
+:root[data-theme="light"] .xp-year-label b { background-image: linear-gradient(180deg, #3a4a9a, #8a9ad8); }
+:root[data-theme="light"] .xp-cert {
+  border-color: var(--lt-line);
+  background: color-mix(in srgb, var(--c) 7%, #fff);
+  box-shadow: 0 4px 14px rgba(60, 50, 140, .06);
+}
+:root[data-theme="light"] .xp-cert-txt strong { color: var(--text); }
+:root[data-theme="light"] .xp-b { color: var(--text); }
+:root[data-theme="light"] .xp-edu { border-color: var(--lt-line); background: var(--lt-card); box-shadow: var(--lt-shadow); }
+:root[data-theme="light"] .xp-edu-school { color: var(--text); }
+:root[data-theme="light"] .xp-more a { color: var(--lt-blue); }
+:root[data-theme="light"] .xp-btn-ghost { background: var(--lt-card); color: var(--text); border-color: var(--lt-line); }
+:root[data-theme="light"] .xp-list::before { box-shadow: none; }
+
+/* 6. Contact */
+:root[data-theme="light"] .c-title,
+:root[data-theme="light"] .c-hero h1,
+:root[data-theme="light"] .c-big h3,
+:root[data-theme="light"] .c-small strong,
+:root[data-theme="light"] .c-trigger { color: var(--text); }
+:root[data-theme="light"] .c-grad { background-image: linear-gradient(90deg, #2f6fe0, #7a4be0 55%, #0f8f66); }
+:root[data-theme="light"] .c-chips li { border-color: var(--lt-line); background: var(--lt-card); }
+:root[data-theme="light"] .c-chips .chip-ok { color: #0b6b4a; border-color: rgba(15, 143, 102, .4); background: rgba(15, 143, 102, .1); }
+:root[data-theme="light"] .c-card,
+:root[data-theme="light"] .c-item { border-color: var(--lt-line); background: var(--lt-card); box-shadow: var(--lt-shadow); }
+:root[data-theme="light"] .c-card-email { background: linear-gradient(160deg, rgba(60, 140, 200, .16), #fff); }
+:root[data-theme="light"] .c-card-phone { background: linear-gradient(160deg, rgba(40, 190, 120, .14), #fff); }
+:root[data-theme="light"] .c-s-linkedin { background: linear-gradient(160deg, rgba(60, 110, 220, .14), #fff); }
+:root[data-theme="light"] .c-s-facebook { background: linear-gradient(160deg, rgba(40, 120, 255, .12), #fff); }
+:root[data-theme="light"] .c-s-instagram { background: linear-gradient(160deg, rgba(220, 60, 130, .12), #fff); }
+:root[data-theme="light"] .c-s-tiktok { background: linear-gradient(160deg, rgba(60, 220, 230, .14), #fff); }
+:root[data-theme="light"] .c-s-github .c-icon,
+:root[data-theme="light"] .c-s-github .c-handle { color: var(--text); }
+:root[data-theme="light"] .c-s-github .c-tag { color: var(--text-muted); }
+:root[data-theme="light"] .c-icon { background: rgba(70, 60, 150, .07); border-color: var(--lt-line); }
+:root[data-theme="light"] .c-btn-dark { background: var(--lt-card); color: var(--text); border-color: var(--lt-line); }
+:root[data-theme="light"] .c-btn-white,
+:root[data-theme="light"] .c-btn-light { background: var(--text); color: #fff; }
+:root[data-theme="light"] .c-btn-arrow { background: #fff; color: var(--text); }
+:root[data-theme="light"] .c-copy { border-color: var(--lt-line); background: #fff; color: var(--text); }
+:root[data-theme="light"] .c-toggle { border-color: rgba(20, 23, 58, .3); }
+:root[data-theme="light"] .c-toggle::before,
+:root[data-theme="light"] .c-toggle::after { background: var(--text); }
+:root[data-theme="light"] .c-item.open .c-toggle::before,
+:root[data-theme="light"] .c-item.open .c-toggle::after { background: #fff; }
+:root[data-theme="light"] .c-planet::before { border-color: var(--lt-line); }
+
+/* 7. Projects page: light band instead of the dark navy showcase */
+:root[data-theme="light"] .section.showcase {
+  --bg-alt: #eeedfa; --surface: #ffffff; --text: #14173a; --text-muted: #4d5278;
+  --border: rgba(70, 60, 150, .16); --chip-bg: #ebe8fb; --chip-text: #3a3396; --link: #2d3cdb; --focus: #2d3cdb;
+  background: var(--lt-sky);
+  color: var(--text);
+}
+:root[data-theme="light"] .showcase .btn-primary { background: #2d3cdb; color: #fff; }
+:root[data-theme="light"] .showcase .btn-primary:hover { background: #3a49e8; }
+:root[data-theme="light"] .showcase .card:hover { border-color: #2d3cdb; }
+
+/* 8. Links page: keep the cards, drop the sparkly orbit dot */
+:root[data-theme="light"] .ql-orbit i { background: #6d4bd8; box-shadow: 0 0 10px 2px rgba(109, 75, 216, .45); }
+
+/* 9. Fixes found while checking each page */
+:root[data-theme="light"] .landing h1 { text-shadow: none; }
+:root[data-theme="light"] .landing-roles .role,
+:root[data-theme="light"] .landing-roles .role-sep { color: var(--text-muted); }
+:root[data-theme="light"] .landing-roles .role:hover { color: var(--lt-violet); }
+:root[data-theme="light"] .landing .btn-ghost,
+:root[data-theme="light"] .home-hero .btn-ghost {
+  color: var(--text);
+  border-color: rgba(20, 23, 58, .35);
+  background: var(--lt-card);
+}
+:root[data-theme="light"] .landing .btn-ghost:hover,
+:root[data-theme="light"] .home-hero .btn-ghost:hover { background: var(--text); color: #fff; }
+:root[data-theme="light"] .c-eyebrow { color: var(--lt-blue); }
+:root[data-theme="light"] .c-tag { color: var(--text-muted); }
+:root[data-theme="light"] .c-card-email .c-tag { color: #1f6fb0; }
+:root[data-theme="light"] .c-card-phone .c-tag { color: #0b7a52; }
+:root[data-theme="light"] .c-s-linkedin .c-icon, :root[data-theme="light"] .c-s-linkedin .c-tag, :root[data-theme="light"] .c-s-linkedin .c-handle { color: #2456c4; }
+:root[data-theme="light"] .c-s-facebook .c-icon, :root[data-theme="light"] .c-s-facebook .c-tag, :root[data-theme="light"] .c-s-facebook .c-handle { color: #1d5fd1; }
+:root[data-theme="light"] .c-s-instagram .c-icon, :root[data-theme="light"] .c-s-instagram .c-tag, :root[data-theme="light"] .c-s-instagram .c-handle { color: #c2306f; }
+:root[data-theme="light"] .c-s-tiktok .c-icon, :root[data-theme="light"] .c-s-tiktok .c-tag, :root[data-theme="light"] .c-s-tiktok .c-handle { color: #0e7f86; }
+
+/* 10. Skill bubbles: pastel glass bubbles instead of dark spheres */
+:root[data-theme="light"] .xp-b {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--c) 45%, transparent);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .95), transparent 42%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c) 26%, #fff), color-mix(in srgb, var(--c) 12%, #fff) 80%);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--c) 22%, transparent);
+}
+:root[data-theme="light"] .xp-bubbles.is-live .xp-b:hover {
+  box-shadow: 0 10px 34px color-mix(in srgb, var(--c) 45%, transparent);
+}
+:root[data-theme="light"] .site-footer a[href="#top"],
+:root[data-theme="light"] .site-footer .to-top { color: var(--link); }

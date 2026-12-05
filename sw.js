@@ -1,6 +1,6 @@
 /* Service worker for Julia's portfolio.
    Bump VERSION whenever you want every visitor to re-download the site. */
-const VERSION = "v14";
+const VERSION = "v15";
 const CACHE = "julia-portfolio-" + VERSION;
 
 const CORE = [
@@ -11,7 +11,7 @@ const CORE = [
   "css/space-pages.css", "css/about-plus.css", "css/pages.css", "css/projects.css",
   "css/contact-plus.css", "css/experience-plus.css", "css/links.css", "css/links-icons.css",
   "css/orbit-ui.css", "css/gutters.css", "css/unify-theme.css", "css/ask-bot.css",
-  "css/bubbles.css", "css/roles.css",
+  "css/bubbles.css", "css/roles.css", "css/light-mode.css",
   "js/julia-main.js", "js/space-loader.js", "js/cursor.js", "js/orbit-ui.js",
   "js/ask-bot.js", "js/bubbles.js", "js/contact-plus.js", "js/mail-link.js",
   "js/experience-plus.js", "js/links.js", "js/crewpass.js", "js/liftoff-jet.js",
