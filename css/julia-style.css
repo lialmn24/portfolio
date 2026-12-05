@@ -1650,3 +1650,5 @@ ul, ol {
   border-left: 6px solid var(--sun);
   font-size: 1.08rem;
 }
+
+.install-toggle[hidden]{display:none}
