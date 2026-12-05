@@ -1,52 +1,68 @@
-﻿# Julia Cassandra Alemania | Portfolio Website
+# Julia Cassandra Alemania | Portfolio Website
 
-Personal portfolio website for **Web Technology (BSIT)**, built with plain HTML, CSS and JavaScript.
-It is the web version of my Flutter portfolio app.
+Personal portfolio of Julia Cassandra U. Alemania, BS Information Technology student at La Consolacion College Tanauan.
+Built with plain HTML, CSS and JavaScript (no framework, no build step), with a space theme.
 
 Live site: https://lialmn24.github.io/portfolio/
 
-## Sections
-Home, About Me, Education, Skills (with certificates), Projects (with awards), Contact (with references).
+## Pages
 
-## JavaScript features
-1. Light / dark theme toggle (remembered with localStorage)
-2. Mobile menu
-3. Typing effect in the hero
-4. Active menu link while scrolling
-5. Fade-in on scroll
-6. Certificate filter (All, Networking, Web, Webinars)
-7. Image viewer for certificates and project screenshots (buttons, arrow keys, swipe)
-8. Copy-to-clipboard buttons
-9. Contact form validation
-10. Back-to-top button
-11. Full-screen button
-12. Download buttons for every certificate (and a ZIP of all certificates)
-13. Send message through email, LinkedIn, Messenger or Instagram
-14. Share my portfolio (LinkedIn, Facebook, email, copy link)
+| Page | What it has |
+|---|---|
+| `index.html` | Landing page: photo, roles, "Open for OJT" badge, Download CV button |
+| `about.html` | Story, crew pass, tech stack, mission log |
+| `experience.html` | Journey timeline, certificates, skills (with filter), education |
+| `web-projects.html` | Projects with case studies and live demos, including the Aether LMS demo video (captions and transcript) |
+| `links.html` | Quick links, QR code, local time |
+| `contact.html` | Email, phone and social links, share buttons, references |
+| `404.html`, `offline.html` | Not-found page and offline fallback |
+| `projects.html` | Redirects to `web-projects.html` (kept so old links still work) |
+
+## Features
+- Light / dark theme toggle (remembered with localStorage)
+- Ask Julia chatbot (`js/ask-bot.js`): answers from a built-in FAQ in English or Taglish, no server and no API key
+- Installable PWA: `manifest.webmanifest`, service worker (`sw.js`), offline page and "Install app" button
+- Launch screen with a skip button (shown once per visit)
+- Animations: bubble cursor, liftoff jet, mission log, crew pass tilt. All of them respect `prefers-reduced-motion`
+- Skill filter on the Experience page
+- Click-to-email links (opens Gmail on desktop, the mail app on phones)
+- Share buttons (LinkedIn, Facebook, email, copy link) and copy-to-clipboard buttons
+- Live local time (Philippines) on Contact and Links
+- Downloads: CV (PDF), contact card (`.vcf`) and all certificates (ZIP)
+
+## Accessibility and SEO
+- Skip links, keyboard-friendly menus, visible focus styles
+- Captions (`images/projects/lcms-demo.en.vtt`) and a text transcript for the Aether LMS video
+- Meta descriptions, canonical URLs, Open Graph tags, `sitemap.xml`, `robots.txt` and JSON-LD on the home page
 
 ## Folder structure
 ```
-index.html
-css/julia-style.css
-js/julia-main.js
-fonts/        Poppins font files
-images/       profile, favicon, preview
+index.html, about.html, experience.html, web-projects.html,
+links.html, contact.html, projects.html, 404.html, offline.html
+sw.js, manifest.webmanifest, sitemap.xml, robots.txt
+css/      site.css (loads last) + one file per page or feature
+js/       julia-main.js (shared), ask-bot.js, pwa.js, orbit-ui.js, and page scripts
+fonts/    Poppins font files
+images/   profile photos, logos, icons, favicon
   certificates/
-  projects/
-docs/         CV (PDF)
+  projects/     covers, screenshots, Aether LMS demo video, poster and captions
+docs/     CV (PDF), contact card (.vcf), certificates ZIP, STYLE-GUIDE.md
 ```
+See `docs/STYLE-GUIDE.md` for the CSS load order and design tokens.
 
 ## Run locally
 Open `index.html` in a browser, or run `python -m http.server 8000` and visit http://localhost:8000
+(The service worker only registers on HTTPS or localhost.)
+
+## Update the site
+- **Teach the chatbot something new:** add an entry to `KB` in `js/ask-bot.js`.
+- **Make visitors re-download the site:** bump `VERSION` in `sw.js`.
+- **Add a page:** add it to the `pages` list in `js/orbit-ui.js`, to `sw.js` and to `sitemap.xml`.
 
 ## Publish on GitHub Pages
-1. Put all files in the repository root (the `index.html` must be at the top level).
+1. Put all files in the repository root (`index.html` must be at the top level).
 2. Repository **Settings > Pages > Build and deployment**: Source = *Deploy from a branch*, Branch = `main`, folder = `/ (root)`.
 3. Wait a minute, then open https://lialmn24.github.io/portfolio/
 
-## Automatic email (contact form)
-1. Go to https://web3forms.com, enter cassandraalemania@gmail.com, and copy the free access key they email you.
-2. Open `js/julia-main.js` and paste it here: `const WEB3FORMS_KEY = "your-key";`
-3. Commit and push. The form then sends the message straight to the inbox.
-Until a key is added, the form opens the visitor's email app instead.
-
+## Contact form note
+The pages use click-to-email links, not a form. `js/julia-main.js` still contains optional Web3Forms code (`WEB3FORMS_KEY`), but no page has a form that uses it.
