@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Web Design &amp; Development | Julia Cassandra Alemania</title>
-  <meta name="description" content="Web and app projects by Julia Cassandra U. Alemania: Tom and Jerry game, maintenance ticketing and library management systems.">
+  <meta name="description" content="Web and app projects by Julia Cassandra U. Alemania: Tom and Jerry game, maintenance ticketing, library management and the L-CMS computer management system.">
   <meta name="author" content="Julia Cassandra U. Alemania">
   <meta name="theme-color" content="#04050d">
   <link rel="canonical" href="https://lialmn24.github.io/portfolio/">
@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="css/julia-style.css?v=3">
   <link rel="stylesheet" href="css/space-theme.css?v=3">
   <link rel="stylesheet" href="css/about-plus.css?v=3">
-  <link rel="stylesheet" href="css/pages.css?v=3">
+  <link rel="stylesheet" href="css/pages.css?v=4">
   <script src="js/julia-main.js?v=3" defer></script>
   <script src="js/space-loader.js?v=3" defer></script>
   <script src="js/cursor.js?v=3" defer></script>
@@ -50,7 +50,7 @@
   <link rel="stylesheet" href="css/gutters.css?v=1">
   <link rel="stylesheet" href="css/unify-theme.css?v=1">
   <link rel="stylesheet" href="css/ask-bot.css?v=1">
-  <script src="js/ask-bot.js?v=1" defer></script>
+  <script src="js/ask-bot.js?v=2" defer></script>
   <!-- PWA -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
@@ -212,6 +212,43 @@
               </div>
             </div>
             
+          </article>
+          <article class="card project reveal" id="lcms">
+            <div class="project-cover project-cover--video">
+              <video controls preload="metadata" playsinline muted poster="images/projects/lcms-poster.jpg" width="1280" height="666" aria-label="Screen recording of the L-CMS kiosk login and admin dashboard">
+                <source src="images/projects/lcms-demo.mp4" type="video/mp4">
+                Your browser can't play this video.
+              </video>
+            </div>
+            <div class="project-body">
+              <h3>L-CMS: LCCT Computer Management System</h3>
+              <p class="meta">2026 &middot; Group project</p>
+              <p>A computer management system for the La Consolacion College Tanauan library. Students start a session from a kiosk on each library PC, and librarians run everything from an admin dashboard: live PC status, session history, usage analytics, and settings. Our group built it in 2nd year, and the school uses it.</p>
+              <p><strong>My role:</strong> Member of the group that built it, as a 2nd-year BSIT student.</p>
+              <details class="project-more">
+                <summary>Case study and features</summary>
+                <dl class="case">
+                <div><dt>Challenge</dt><dd>A school library needs to know who is using each computer and for how long, and the librarian needs to control the PCs from one place.</dd></div>
+                <div><dt>What we built</dt><dd>A kiosk screen that detects the PC and starts a session with a Student ID and password, plus an admin portal with a dashboard, active sessions, session history, student and admin accounts, analytics, and settings.</dd></div>
+                <div><dt>Result</dt><dd>Used by La Consolacion College Tanauan to manage library computer sessions.</dd></div>
+              </dl>
+              <ul class="checks">
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Kiosk login that detects which PC it is running on</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Live computer status grid showing free and in-use PCs</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Lock All PCs from the admin sidebar, with shortcuts for the librarian PC</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Session history filtered by course, year level, date, and semester, with export</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Analytics for peak hours, daily trend, usage by course, and most active students</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Settings for inactivity timeout, session length, courses, year levels, and PC mapping</li>
+              </ul>
+              </details>
+              <ul class="chips small" aria-label="Technologies used">
+                <li>Kiosk app</li>
+                <li>Admin dashboard</li>
+                <li>Analytics</li>
+                <li>Group project</li>
+              </ul>
+              <p class="privacy-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> <span><strong>No live demo.</strong> This system handles student records, which are protected under the Data Privacy Act of 2012 (RA 10173). The walkthrough above shows the screens with no student records.</span></p>
+            </div>
           </article>
           
         </div>

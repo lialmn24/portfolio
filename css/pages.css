@@ -78,3 +78,8 @@
 /* Project page: back link and non-clickable project covers (moved out of inline styles) */
 .eyebrow-link{color:inherit;text-decoration:none}
 .project-cover--static{pointer-events:none;cursor:default}
+/* L-CMS project: video cover and privacy note */
+.project-cover--video{background:#000}
+.project-cover--video video{display:block;width:100%;height:auto;aspect-ratio:1280/666;object-fit:contain;background:#000}
+.privacy-note{display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0 0;padding:.75rem .9rem;border-radius:12px;border:1px dashed rgba(123,140,255,.55);background:rgba(123,140,255,.08);font-size:.9rem;line-height:1.5}
+.privacy-note i{margin-top:.2rem;color:#ffc24b}

@@ -1,6 +1,6 @@
 /* Service worker for Julia's portfolio.
    Bump VERSION whenever you want every visitor to re-download the site. */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "julia-portfolio-" + VERSION;
 
 const CORE = [
@@ -45,6 +45,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (!/^https?:$/.test(url.protocol)) return;
   if (url.hostname === "api.web3forms.com") return;
+  if (req.destination === "video" || req.headers.has("range") || /\.mp4$/i.test(url.pathname)) return;   // let the browser stream videos
 
   // Pages: network first, fall back to cache, then the offline page
   if (req.mode === "navigate") {
