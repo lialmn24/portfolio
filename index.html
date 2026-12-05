@@ -64,6 +64,37 @@
   <meta name="apple-mobile-web-app-title" content="Julia">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <script src="js/pwa.js?v=1" defer></script>
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://lialmn24.github.io/portfolio/#website",
+        "url": "https://lialmn24.github.io/portfolio/",
+        "name": "Julia Cassandra Alemania | Portfolio",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://lialmn24.github.io/portfolio/#person",
+        "name": "Julia Cassandra U. Alemania",
+        "alternateName": "Julia Alemania",
+        "url": "https://lialmn24.github.io/portfolio/",
+        "image": "https://lialmn24.github.io/portfolio/images/profile.jpg",
+        "jobTitle": "BSIT Student, Web and Flutter Developer",
+        "description": "BS Information Technology student at La Consolacion College Tanauan, building web systems with Laravel and apps with Flutter.",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "La Consolacion College Tanauan" },
+        "knowsAbout": ["HTML", "CSS", "JavaScript", "PHP", "Laravel", "MySQL", "Flutter", "UI/UX design"],
+        "sameAs": [
+          "https://www.linkedin.com/in/julia-cassandra-alemania-911831444",
+          "https://github.com/lcct-24-13115"
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Launch screen: shown once per visit, removed by js/space-loader.js -->
