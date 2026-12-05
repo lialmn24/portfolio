@@ -1,6 +1,6 @@
 /* Service worker for Julia's portfolio.
    Bump VERSION whenever you want every visitor to re-download the site. */
-const VERSION = "v12";
+const VERSION = "v13";
 const CACHE = "julia-portfolio-" + VERSION;
 
 const CORE = [
