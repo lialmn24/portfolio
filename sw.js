@@ -1,10 +1,10 @@
 /* Service worker for Julia's portfolio.
    Bump VERSION whenever you want every visitor to re-download the site. */
-const VERSION = "v10";
+const VERSION = "v12";
 const CACHE = "julia-portfolio-" + VERSION;
 
 const CORE = [
-  "./", "index.html", "about.html", "experience.html", "projects.html",
+  "./", "index.html", "about.html", "experience.html",
   "web-projects.html", "links.html", "contact.html", "offline.html",
   "manifest.webmanifest",
   "css/site.css", "css/home.css", "css/julia-style.css", "css/space-theme.css",

@@ -2,7 +2,7 @@
 /* Adds the pill-nav extras on every page: prev/next arrows, round menu, social dock,
    copyright, and the astronaut "Ready for liftoff?" hero. */
 (function () {
-  const pages = [["about.html","About Me"],["experience.html","Experience"],["projects.html","Projects"],["links.html","Quick Links"],["contact.html","Say hi"]];
+  const pages = [["about.html","About Me"],["experience.html","Experience"],["web-projects.html","Projects"],["links.html","Quick Links"],["contact.html","Say hi"]];
   const file = (location.pathname.split("/").pop() || "index.html");
   const i = pages.findIndex((p) => p[0] === file);
   const header = document.querySelector(".site-header");
@@ -284,7 +284,7 @@
   sec.innerHTML =
     '<p class="lo-eyebrow">Ready for liftoff?</p>' +
     '<h2 class="lo-title" id="lo-title">Let&rsquo;s build<span class="lo-grad">something out of this world</span></h2>' +
-    '<div class="lo-actions"><a class="lo-btn grad" href="contact.html">Say hi <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="lo-btn" href="projects.html">See my projects</a></div>' +
+    '<div class="lo-actions"><a class="lo-btn grad" href="contact.html">Say hi <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="lo-btn" href="web-projects.html">See my projects</a></div>' +
     '<svg class="lo-astro" viewBox="0 0 400 300" role="img" aria-label="Astronaut waving while holding a giant pencil">' +
     '<defs><radialGradient id="aS" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9c2e0"/></radialGradient>' +
     '<radialGradient id="aV" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#3b57d6"/><stop offset="1" stop-color="#0a1250"/></radialGradient>' +
