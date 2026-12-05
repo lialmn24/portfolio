@@ -1,6 +1,6 @@
 /* Service worker for Julia's portfolio.
    Bump VERSION whenever you want every visitor to re-download the site. */
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = "julia-portfolio-" + VERSION;
 
 const CORE = [
@@ -64,7 +64,7 @@ self.addEventListener("fetch", (event) => {
 
   // Everything else (css, js, fonts, images, CDN icons): cache first, refresh in background
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
+    caches.match(req).then((exact) => exact || caches.match(req, { ignoreSearch: true })).then((hit) => {
       const refresh = fetch(req).then((res) => {
         if (res && (res.ok || res.type === "opaque")) {
           const copy = res.clone();
